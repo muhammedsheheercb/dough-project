@@ -1,0 +1,36 @@
+diff --git a/dist/index.js b/dist/index.js
+index 41ba06885ed234bc14ef6790ae9f023e3ee4886e..f7e51a7c3e2c312ff9b8c9b0dc121a2a477bbcb5 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -31,6 +31,9 @@ function useBrowserNativeTransitions() {
+             return ()=>{};
+         }
+         const onPopState = ()=>{
++            // Hash links also fire popstate. They do not change the route, so
++            // nothing would finish the transition and it would time out.
++            if (window.location.pathname === currentPathname.current) return;
+             let pendingViewTransitionResolve;
+             const pendingViewTransition = new Promise((resolve)=>{
+                 pendingViewTransitionResolve = resolve;
+@@ -40,7 +43,7 @@ function useBrowserNativeTransitions() {
+                 document.startViewTransition(()=>{
+                     resolve();
+                     return pendingViewTransition;
+-                });
++                }).ready.catch(()=>{});
+             });
+             setCurrentViewTransition([
+                 pendingStartViewTransition,
+@@ -142,8 +145,11 @@ function useTransitionRouter() {
+                         finishViewTransition(()=>resolve);
+                     });
+                 }));
++            // A slow route can outlast the browser's time limit. The navigation
++            // still completes, only the visual transition is skipped.
++            transition.ready.catch(()=>{});
+             if (onTransitionReady) {
+-                transition.ready.then(onTransitionReady);
++                transition.ready.then(onTransitionReady, ()=>{});
+             }
+         } else {
+             return cb();

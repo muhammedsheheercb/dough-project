@@ -1,0 +1,23 @@
+@import "tailwindcss" source("../");
+@import "../styles/base.css";
+@import "../styles/oven.css";
+@import "../styles/lamps.css";
+@import "../styles/sections.css";
+
+@theme {
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-label: var(--font-barlow), "Arial Narrow", sans-serif;
+  --font-weight-black: 500;
+
+  --color-ground: #120d0a;
+  --color-ink: #faf5ec;
+  --color-muted: #bfaea6;
+  --color-crimson: #c42a1e;
+  --color-crimson-deep: #a11f15;
+  --color-ember: #ff6a58;
+  --color-char: #120d0a;
+  --color-cream: #faf5ec;
+  --color-paper: #e9e1d3;
+  --color-sign: #c42a1e;
+}
